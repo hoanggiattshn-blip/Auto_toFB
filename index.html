@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#142b42"><title>AUTO FB Real Estate</title>
+<style>
+:root{--navy:#142b42;--blue:#1769aa;--bg:#f2f5f8;--ink:#17212b;--muted:#687887;--line:#e1e7ed}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
+header{background:var(--navy);color:white;padding:20px 18px 17px;position:sticky;top:0;z-index:4}
+.brand{font-size:23px;font-weight:800;letter-spacing:.4px}.sub{font-size:11px;color:#c8d8e5;margin-top:3px;letter-spacing:1px}
+main{padding:14px 14px 88px;max-width:650px;margin:auto}.page{display:none}.page.active{display:block}
+h2{font-size:19px;margin:8px 0 4px}.hint{color:var(--muted);font-size:12px;margin:0 0 14px}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:15px;margin:11px 0;box-shadow:0 2px 8px #10203008}
+label{display:block;font-size:12px;color:#536575;font-weight:650;margin:10px 0 5px}
+input,textarea,select{width:100%;border:1px solid #d8e0e7;border-radius:10px;padding:12px;font:14px system-ui;background:#fff;color:var(--ink);outline:none}
+textarea{min-height:100px;resize:vertical}button{border:0;border-radius:11px;background:var(--blue);color:white;padding:12px 14px;font-weight:700;font-size:14px;cursor:pointer}
+button.secondary{background:#eaf1f7;color:#174d78}button.ghost{background:white;color:#28516f;border:1px solid var(--line)}button.danger{background:#fff0f0;color:#a52b2b}
+.full{width:100%;margin-top:12px}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1;min-width:0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#f4f7fa;border-radius:12px;padding:13px}.stat b{font-size:23px;display:block}.stat span{font-size:12px;color:var(--muted)}
+.nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 3px calc(8px + env(safe-area-inset-bottom));z-index:5}
+.nav button{background:transparent;color:#657585;padding:7px 5px;font-size:11px;flex:1}.nav button.sel{color:var(--blue);font-weight:800}
+.item{border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;background:#fff}.item strong{display:block}.small{font-size:12px;color:var(--muted);overflow-wrap:anywhere}.pill{display:inline-block;background:#e8f4ed;color:#247345;border-radius:20px;padding:4px 8px;font-size:11px}
+.actions{display:flex;gap:7px;margin-top:10px}.actions button{flex:1;padding:9px 6px;font-size:12px}
+.notice{background:#fff8e8;border:1px solid #f2dfb2;color:#74551b;border-radius:12px;padding:11px;font-size:12px;line-height:1.5}
+.empty{color:#8493a0;text-align:center;padding:22px;font-size:13px}
+</style></head>
+<body>
+<header><div class="brand">AUTO FB</div><div class="sub">TRỢ LÝ ĐĂNG TIN BẤT ĐỘNG SẢN</div></header>
+<main>
+<section id="home" class="page active">
+ <h2>Tổng quan chiến dịch</h2><p class="hint">Quản lý tin nhà và lịch đăng ngay trên điện thoại.</p>
+ <div class="card stats"><div class="stat"><b id="statGroups">0</b><span>Hội nhóm đã lưu</span></div><div class="stat"><b id="statQueue">0</b><span>Lịch đăng chờ xử lý</span></div></div>
+ <div class="card"><h2>Quy trình nhanh</h2><p class="hint">1. Soạn tin → 2. Chọn nhóm → 3. Lên lịch → 4. Xác nhận đăng trên Facebook.</p><button class="full" onclick="show('compose')">＋ Soạn tin bất động sản</button></div>
+ <div class="notice">Facebook đã ngừng Groups API. Ứng dụng không tự bấm đăng vào nhóm. Đến giờ, bạn mở nhóm, kiểm tra nội dung và tự xác nhận đăng để tuân thủ quyền và quy định của Meta.</div>
+</section>
+<section id="compose" class="page">
+ <h2>Soạn tin bất động sản</h2><p class="hint">Nhập dữ kiện chính xác. Không tự thêm thông tin chưa được cung cấp.</p>
+ <div class="card">
+  <label>Tên tin / khu vực</label><input id="title" placeholder="Nhà Bạch Mai, Hai Bà Trưng">
+  <div class="row"><div><label>Diện tích</label><input id="area" placeholder="50 m²"></div><div><label>Kết cấu</label><input id="structure" placeholder="3 tầng, 4PN"></div></div>
+  <div class="row"><div><label>Giá chào</label><input id="price" placeholder="8 tỷ"></div><div><label>Liên hệ</label><input id="contact" placeholder="Tên / số điện thoại"></div></div>
+  <label>Vị trí và ưu điểm</label><textarea id="features" placeholder="Ngõ, mặt thoáng, tiện ích, khoảng cách..."></textarea>
+  <label>Phong cách quảng cáo</label><select id="tone"><option>Ngắn gọn, nhấn mạnh vị trí</option><option>Kích thích tò mò, có câu mở đầu mạnh</option><option>Sang trọng, tinh tế</option><option>Gần gũi, chân thực</option></select>
+  <button class="full" onclick="generate()">✨ Tạo 3 mẫu quảng cáo</button>
+  <p class="hint" id="aiNote">Bản MVP có bộ tạo mẫu tại máy. Muốn dùng AI tạo sinh thực sự, cần kết nối máy chủ an toàn; không nên nhúng API key vào APK.</p>
+ </div>
+ <div class="card"><label>Nội dung bài đăng</label><textarea id="draft" style="min-height:210px" placeholder="Nội dung quảng cáo sẽ xuất hiện tại đây..."></textarea>
+ <div class="actions"><button class="secondary" onclick="copyDraft()">Sao chép</button><button class="secondary" onclick="shareDraft()">Chia sẻ</button></div>
+ <button class="full" onclick="saveToQueue()">Lưu và chọn lịch đăng</button></div>
+</section>
+<section id="groups" class="page">
+ <h2>Hội nhóm Facebook</h2><p class="hint">Lưu và quản lý danh sách 50–100 nhóm bạn tham gia.</p>
+ <div class="card"><label>Tên hội nhóm</label><input id="gname" placeholder="Bất động sản Hà Nội..."><label>Đường dẫn nhóm Facebook</label><input id="gurl" placeholder="https://www.facebook.com/groups/..."><button class="full" onclick="addGroup()">＋ Thêm hội nhóm</button></div>
+ <div id="groupList"></div>
+</section>
+<section id="schedule" class="page">
+ <h2>Lịch đăng bài</h2><p class="hint">Ứng dụng lưu lịch và nhắc bạn xử lý từng bài đăng.</p>
+ <div id="queueList"></div>
+</section>
+<section id="settings" class="page">
+ <h2>Cài đặt</h2><div class="card"><label>Tên người đăng</label><input id="owner" placeholder="Hoàng Tùng" onchange="saveSetting()"><label>Số điện thoại liên hệ mặc định</label><input id="phone" placeholder="0912..." onchange="saveSetting()"><button class="full secondary" onclick="exportData()">Xuất bản sao lưu dữ liệu</button><label>Khôi phục dữ liệu JSON</label><input type="file" id="importFile" accept=".json" onchange="importData(event)"></div>
+ <div class="notice">Dữ liệu hiện lưu trên thiết bị. Khi đổi điện thoại, hãy xuất bản sao lưu và nhập lại trên máy mới. Không nhập mật khẩu Facebook vào ứng dụng.</div>
+</section>
+</main>
+<nav class="nav">
+<button class="sel" data-page="home" onclick="show('home')">⌂<br>Trang chủ</button>
+<button data-page="compose" onclick="show('compose')">✎<br>Soạn tin</button>
+<button data-page="groups" onclick="show('groups')">♧<br>Hội nhóm</button>
+<button data-page="schedule" onclick="show('schedule')">▦<br>Lịch đăng</button>
+<button data-page="settings" onclick="show('settings')">⚙<br>Cài đặt</button>
+</nav>
+<script>
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+let groups=load('afb_groups',[]), queue=load('afb_queue',[]), draft='';
+function persist(){localStorage.setItem('afb_groups',JSON.stringify(groups));localStorage.setItem('afb_queue',JSON.stringify(queue));refresh()}
+function show(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('sel',x.dataset.page===id));if(id==='groups')renderGroups();if(id==='schedule')renderQueue();refresh();window.scrollTo(0,0)}
+function val(id){return document.getElementById(id).value.trim()}
+function refresh(){document.getElementById('statGroups').textContent=groups.length;document.getElementById('statQueue').textContent=queue.filter(x=>x.status!=='Đã xác nhận đăng').length}
+function generate(){
+ let t=val('title'),a=val('area'),s=val('structure'),p=val('price'),f=val('features'),c=val('contact')||val('owner')||'Liên hệ trực tiếp',tone=val('tone');
+ if(!t&&!a&&!f){alert('Hãy nhập thông tin căn nhà trước.');return}
+ let hook=tone.includes('tò mò')?'Có những căn nhà đáng xem không chỉ vì giá, mà còn vì vị trí.':tone.includes('Sang trọng')?'Một không gian sống chỉn chu giữa lòng Hà Nội.':tone.includes('Gần gũi')?'Thêm một lựa chọn nhà ở thực tế tại Hà Nội.':'Đáng chú ý tại '+(t||'Hà Nội')+'.';
+ let base=[hook,t,[a,s,p].filter(Boolean).join(' • '),f,'Liên hệ: '+c].filter(Boolean).join('\n');
+ let variants=[base, (t||'Căn nhà tại Hà Nội')+' – điểm đáng chú ý nằm ở vị trí.\n'+[a,s,p].filter(Boolean).join(' | ')+'\n'+f+'\nThông tin: '+c,
+ 'Nếu đang tìm nhà khu vực '+(t||'Hà Nội')+', có thể tham khảo lựa chọn này.\n'+[a,s,p].filter(Boolean).join(' • ')+'\n'+f+'\nLiên hệ: '+c];
+ document.getElementById('draft').value=variants.map((x,i)=>'PHIÊN BẢN '+(i+1)+'\n'+x).join('\n\n────────────\n\n');
+ document.getElementById('aiNote').textContent='Đã tạo 3 bản nháp theo mẫu tại máy. Đây chưa phải AI tạo sinh; muốn bật AI thật cần kết nối backend an toàn.';
+}
+function copyDraft(){let t=val('draft');if(!t)return alert('Chưa có nội dung');if(window.Android)Android.copy(t);else navigator.clipboard?.writeText(t).then(()=>alert('Đã sao chép')).catch(()=>alert('Không thể sao chép trên trình duyệt này'))}
+function shareDraft(){let t=val('draft');if(!t)return alert('Chưa có nội dung');if(window.Android)Android.share(t);else if(navigator.share)navigator.share({text:t});else copyDraft()}
+function addGroup(){let n=val('gname'),u=val('gurl');if(!n||!u.startsWith('https://www.facebook.com/groups/'))return alert('Nhập tên và đường dẫn nhóm Facebook hợp lệ.');if(groups.some(g=>g.url===u))return alert('Nhóm này đã được lưu.');if(groups.length>=100)return alert('Đã đạt giới hạn 100 nhóm trong bản này.');groups.push({id:Date.now(),name:n,url:u});document.getElementById('gname').value='';document.getElementById('gurl').value='';persist();renderGroups()}
+function renderGroups(){let el=document.getElementById('groupList');el.innerHTML=groups.length?'':'<div class="empty">Chưa có hội nhóm nào.</div>';groups.forEach(g=>{let d=document.createElement('div');d.className='item';d.innerHTML='<strong></strong><div class="small"></div><div class="actions"><button class="secondary">Mở nhóm</button><button class="danger">Xoá</button></div>';d.querySelector('strong').textContent=g.name;d.querySelector('.small').textContent=g.url;d.querySelectorAll('button')[0].onclick=()=>openGroup(g.url);d.querySelectorAll('button')[1].onclick=()=>{groups=groups.filter(x=>x.id!==g.id);persist();renderGroups()};el.appendChild(d)})}
+function openGroup(url){if(window.Android)Android.openUrl(url);else window.open(url,'_blank')}
+function saveToQueue(){let content=val('draft');if(!content)return alert('Hãy tạo nội dung trước.');if(!groups.length)return alert('Hãy thêm ít nhất một hội nhóm trước.');let gid=prompt('Nhập số thứ tự hội nhóm muốn đăng:\n'+groups.map((g,i)=>(i+1)+'. '+g.name).join('\n'));let ix=Number(gid)-1;if(!Number.isInteger(ix)||!groups[ix])return;let when=prompt('Thời gian đăng (YYYY-MM-DD HH:MM):',new Date(Date.now()+3600000).toISOString().slice(0,16).replace('T',' '));if(!when)return;queue.push({id:Date.now(),groupId:groups[ix].id,groupName:groups[ix].name,url:groups[ix].url,title:val('title'),content,when,status:'Chờ đăng'});persist();show('schedule')}
+function renderQueue(){let el=document.getElementById('queueList');el.innerHTML=queue.length?'':'<div class="empty">Chưa có lịch đăng.</div>';queue.sort((a,b)=>a.when.localeCompare(b.when));queue.forEach(q=>{let d=document.createElement('div');d.className='item';d.innerHTML='<strong></strong><div class="small"></div><div style="margin-top:7px"></div><div class="actions"><button class="secondary">Mở nhóm + sao chép</button><button class="ghost">Đã đăng</button><button class="danger">Xoá</button></div>';d.querySelector('strong').textContent=q.title||'Bài đăng bất động sản';d.querySelector('.small').textContent=q.when+' • '+q.groupName;d.querySelector('div[style]').innerHTML='<span class="pill"></span>';d.querySelector('.pill').textContent=q.status;let bs=d.querySelectorAll('button');bs[0].onclick=()=>{if(window.Android){Android.copy(q.content);Android.openUrl(q.url)}else{navigator.clipboard?.writeText(q.content);window.open(q.url,'_blank')}alert('Đã mở nhóm và sao chép nội dung. Hãy kiểm tra bài rồi tự bấm Đăng trên Facebook.')};bs[1].onclick=()=>{q.status='Đã xác nhận đăng';persist();renderQueue()};bs[2].onclick=()=>{queue=queue.filter(x=>x.id!==q.id);persist();renderQueue()};el.appendChild(d)})}
+function saveSetting(){localStorage.setItem('afb_owner',val('owner'));localStorage.setItem('afb_phone',val('phone'))}
+function exportData(){let blob=new Blob([JSON.stringify({groups,queue,owner:val('owner'),phone:val('phone')},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='auto-fb-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);groups=x.groups||[];queue=x.queue||[];persist();alert('Đã khôi phục dữ liệu.')}catch(err){alert('File sao lưu không hợp lệ.')}};r.readAsText(f)}
+document.getElementById('owner').value=localStorage.getItem('afb_owner')||'';document.getElementById('phone').value=localStorage.getItem('afb_phone')||'';refresh();
+</script></body></html>
